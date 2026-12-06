@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR — {{name.en}}</title>
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b4c7e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cv.css">
+<style>
+  .qr-wrap { max-width: 560px; margin: 32px auto 64px; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
+  .qr-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,.08); padding: 32px; text-align: center; }
+  .qr-card img { width: min(100%, 320px); margin: 0 auto 16px; }
+  .qr-card .url { font-family: var(--serif); font-size: 20px; color: var(--accent); word-break: break-all; }
+  .qr-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .howto { background: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 2px 16px rgba(0,0,0,.08); font-size: 14px; }
+  .howto h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .howto ol { margin: 0 0 14px; padding-left: 20px; }
+  .howto li { margin-bottom: 4px; }
+  .howto .os { font-weight: 600; margin-top: 10px; }
+  @media print { .cv-topbar, .howto, .qr-actions { display: none !important; } .qr-card { box-shadow: none; } }
+</style>
+</head>
+<body class="cv-page">
+
+<header class="topbar cv-topbar" id="top">
+  <a class="brand" href="index.html">← {{bi:name}}</a>
+  <nav aria-label="Tools">
+    <ul>
+      <li><button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language"><span lang="en">한국어</span><span lang="ko">English</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="qr-wrap">
+  <section class="qr-card">
+    <img src="assets/qr.png" alt="QR code for {{site_url}}" data-ph="assets/qr.png (run make_qr.py)">
+    <div class="url">{{site_url_short}}</div>
+    <div class="qr-actions">
+      <a class="btn btn-small" href="assets/qr-print.png" download="hyowon-an-qr.png"><span lang="en">Save QR image</span><span lang="ko">QR 이미지 저장</span></a>
+      <a class="btn btn-small" href="assets/qr.svg" download="hyowon-an-qr.svg"><span lang="en">SVG (for print)</span><span lang="ko">SVG (인쇄용)</span></a>
+      <button type="button" class="btn btn-small" id="copy-email" data-email="{{site_url}}"><span lang="en">Copy link</span><span lang="ko">링크 복사</span></button>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2><span lang="en">Add this site to your phone's home screen</span><span lang="ko">휴대폰 홈 화면에 아이콘으로 추가하기</span></h2>
+    <div lang="ko">
+      <p class="os">iPhone (Safari)</p>
+      <ol>
+        <li>Safari로 이 페이지(또는 메인 페이지)를 엽니다.</li>
+        <li>아래 가운데 <b>공유</b> 버튼(네모에 화살표)을 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>를 선택하고 <b>추가</b>를 누릅니다.</li>
+      </ol>
+      <p class="os">Android (Chrome)</p>
+      <ol>
+        <li>Chrome으로 이 페이지를 엽니다.</li>
+        <li>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다.</li>
+      </ol>
+      <p>홈 화면에 파란 물방울 아이콘이 생기고, 누르면 사이트가 앱처럼 열립니다. QR 이미지는 위 "QR 이미지 저장" 버튼으로 사진첩에 저장해 두면 됩니다.</p>
+    </div>
+    <div lang="en">
+      <p class="os">iPhone (Safari)</p>
+      <ol>
+        <li>Open this page in Safari.</li>
+        <li>Tap the <b>Share</b> button (square with an arrow).</li>
+        <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      </ol>
+      <p class="os">Android (Chrome)</p>
+      <ol>
+        <li>Open this page in Chrome.</li>
+        <li>Tap the <b>⋮</b> menu → <b>Add to Home screen</b> (or <b>Install app</b>).</li>
+      </ol>
+      <p>A blue water-drop icon appears on your home screen and opens the site like an app. Use "Save QR image" above to keep the QR code in your photo library.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name.en}} | {{title.en}}</title>
+<meta name="description" content="{{name.en}} — {{role.en}}, {{department.en}}, {{institution.en}}.">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b4c7e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#top">{{bi:name}}</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="#now"><span lang="en">Now</span><span lang="ko">진행 중</span></a></li>
+      <li><a href="#research"><span lang="en">Research</span><span lang="ko">연구</span></a></li>
+      <li><a href="#cv"><span lang="en">CV</span><span lang="ko">이력</span></a></li>
+      <li><a href="#publications"><span lang="en">Publications</span><span lang="ko">논문</span></a></li>
+      <li><button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language"><span lang="en">한국어</span><span lang="ko">English</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="assets/photos/hero.jpg" alt="" data-ph="Hero field photo — assets/photos/hero.jpg (wide landscape, 2000px+)">
+  <span class="caption">{{bi:hero_caption}}</span>
+</div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <img class="avatar" src="assets/photos/profile.webp" alt="Portrait of {{name.en}}" data-ph="Profile">
+    <h1>{{bi:name}}</h1>
+    <p class="role">{{bi:affiliation}}</p>
+
+    <div class="social">
+      {{social}}
+    </div>
+
+    <a class="btn" href="cv.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>
+      <span lang="en">Curriculum Vitae</span><span lang="ko">이력서 (CV)</span>
+    </a>
+
+    <div class="album" aria-label="Field photos">
+      <a class="wide" href="assets/photos/album/01.jpg"><img src="assets/photos/album/01.jpg" alt="" data-ph="album/01.jpg"></a>
+      <a href="assets/photos/album/02.jpg"><img src="assets/photos/album/02.jpg" alt="" data-ph="album/02.jpg"></a>
+      <a href="assets/photos/album/03.jpg"><img src="assets/photos/album/03.jpg" alt="" data-ph="album/03.jpg"></a>
+      <a href="assets/photos/album/04.jpg"><img src="assets/photos/album/04.jpg" alt="" data-ph="album/04.jpg"></a>
+      <a href="assets/photos/album/05.jpg"><img src="assets/photos/album/05.jpg" alt="" data-ph="album/05.jpg"></a>
+      <a class="wide" href="assets/photos/album/06.jpg"><img src="assets/photos/album/06.jpg" alt="" data-ph="album/06.jpg"></a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <p class="intro">{{intro}}</p>
+
+    <section id="now" class="now" aria-labelledby="now-title">
+      <div>
+        <span class="label"><span lang="en">Now</span><span lang="ko">지금 진행 중</span></span>
+        <h3 id="now-title">{{now_title}}</h3>
+        <p>{{now_desc}}</p>
+        {{now_task}}
+      </div>
+      <div class="meta"><b>{{now_period}}</b>{{now_meta}}</div>
+    </section>
+
+    <section id="research">
+      <h2><span lang="en">Research</span><span lang="ko">연구</span></h2>
+      <div class="cards">
+        {{research_cards}}
+      </div>
+    </section>
+
+    <section id="cv">
+      <h2><span lang="en">Education &amp; Experience</span><span lang="ko">학력 및 경력</span></h2>
+      <div class="timeline">
+        {{timeline}}
+      </div>
+    </section>
+
+    <section id="publications" class="pubs">
+      <h2><span lang="en">Publications</span><span lang="ko">논문</span></h2>
+      {{publications}}
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <img src="assets/photos/footer.jpg" alt="" data-ph="Footer landscape photo — assets/photos/footer.jpg">
+  <div class="bar">
+    <span>© {{year}} {{name.en}}</span>
+    <span><a href="qr.html"><span lang="en">QR · Add to home screen</span><span lang="ko">QR · 홈 화면에 추가</span></a> · <span lang="en">Last updated {{today}}</span><span lang="ko">마지막 업데이트 {{today}}</span></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/site.js"></script>
+</body>
+</html>

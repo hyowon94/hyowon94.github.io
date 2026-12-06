@@ -1,0 +1,14 @@
+{
+  "name": "Hyowon An — Hydrogeology",
+  "short_name": "Hyowon An",
+  "description": "Hyowon An, Postdoctoral Researcher, KIGAM",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfbf9",
+  "theme_color": "#2b4c7e",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
