@@ -195,7 +195,7 @@ def pubs_cv_html(entries, lang, match) -> str:
     return "\n".join(out)
 
 
-ORCID_FIELDS = {"author", "title", "journal", "booktitle", "year", "volume", "number", "pages", "doi", "note", "publisher", "url"}
+ORCID_FIELDS = ("author", "title", "journal", "booktitle", "year", "volume", "number", "pages", "doi", "note", "publisher", "url")
 
 
 def orcid_bib(entries) -> str:
