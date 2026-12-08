@@ -52,9 +52,5 @@ ahw@kigam.re.kr · [ORCID 0009-0004-2903-0083](https://orcid.org/0009-0004-2903-
 
 {{publications}}
 
-## Conference Presentations
-
-- [Title], [Conference], [City], [YYYY] (oral / poster)
-
 ---
 *Last updated {{today}}*

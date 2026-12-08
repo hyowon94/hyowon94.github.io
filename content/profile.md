@@ -65,10 +65,6 @@ Developing an AI-enhanced interactive mapping platform that integrates groundwat
 - en: Statistical and machine-learning downscaling of GRACE/GRACE-FO terrestrial water storage to resolve groundwater storage change at the scale of Korean basins.
 - ko: GRACE/GRACE-FO 육상 저수량 자료를 통계·기계학습 기법으로 다운스케일링하여 국내 유역 규모의 지하수 저류량 변화를 해상합니다.
 
-### AI-based groundwater mapping | 인공지능 기반 지하수 지도화
-- en: Combining monitoring networks, model outputs and remote sensing in an interactive mapping system for groundwater resource assessment and management.
-- ko: 관측망, 모델 결과, 원격탐사 자료를 결합한 인터랙티브 지도 시스템으로 지하수 자원의 평가와 관리를 지원합니다.
-
 ## Timeline
 
 <!-- 형식: - 기간 | en: 영문 | ko: 국문  (최신이 위) -->

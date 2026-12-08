@@ -52,9 +52,5 @@ ahw@kigam.re.kr · [ORCID 0009-0004-2903-0083](https://orcid.org/0009-0004-2903-
 
 {{publications}}
 
-## 학회 발표
-
-- [제목], [학회명], [도시], [YYYY] (구두 / 포스터)
-
 ---
 *마지막 업데이트 {{today}}*
