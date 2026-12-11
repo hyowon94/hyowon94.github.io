@@ -88,8 +88,8 @@ Developing an AI-enhanced interactive mapping platform that integrates groundwat
 hero: KakaoTalk_20261208_172654782.jpg | focus: 0.5,0.47
 footer: KakaoTalk_20261208_173043450_01.jpg | focus: 0.5,0.45
 
-- KakaoTalk_20261208_172654782_02.jpg | 2024.09 | en: Poster: a data-driven model complementing water-balance modelling | ko: 포스터 발표: 물수지 모델을 보완하는 자료기반 모델 | focus: 0.5,0.5
-- KakaoTalk_20261208_172654782_01.jpg | 2024.09 | en: Site visit | ko: 현장 답사 | focus: 0.5,0.35
-- KakaoTalk_20261208_172654782_03.jpg | 2024.08 | en: Poster: LSTM prediction of groundwater levels in the National Groundwater Monitoring Network | ko: 포스터 발표: LSTM 기반 국가지하수관측망 수위 예측 | focus: 0.5,0.42
+- KakaoTalk_20261208_172654782_02.jpg | 2024.09 | en: IAH 2024 Congress, Davos: poster on a data-driven model complementing water-balance modelling | ko: IAH 2024 세계지하수학회 (다보스): 물수지 모델을 보완하는 자료기반 모델 포스터 | focus: 0.5,0.5
+- KakaoTalk_20261208_172654782_01.jpg | 2024.09 | en: Field trip, IAH 2024 Congress, Switzerland | ko: IAH 2024 세계지하수학회 현장 답사 (스위스) | focus: 0.5,0.35
+- KakaoTalk_20261208_172654782_03.jpg | 2024.08 | en: IGC 2024, Busan: poster on LSTM prediction of groundwater levels in the National Groundwater Monitoring Network | ko: IGC 2024 세계지질과학총회 (부산): LSTM 기반 국가지하수관측망 수위 예측 포스터 | focus: 0.5,0.42
 - KakaoTalk_20261208_172654782_04.jpg | 2023.12 | en: AGU Fall Meeting 2023, San Francisco: seasonal LAI change in the Sapgyocheon basin from Sentinel-2 | ko: AGU 추계학술대회 2023 (샌프란시스코): Sentinel-2 기반 삽교천 유역 LAI 계절 변화 | focus: 0.5,0.5
 - KakaoTalk_20261208_173043450_02.jpg | | en: Stream water sampling | ko: 하천수 시료 채취 | focus: 0.5,0.45
