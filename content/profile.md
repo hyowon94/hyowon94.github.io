@@ -23,8 +23,8 @@ orcid: 0009-0004-2903-0083
 scholar: https://scholar.google.com/citations?user=y3A7RRcAAAAJ
 github:
 linkedin:
-hero_caption.en: January 2026
-hero_caption.ko: 2026년 1월
+hero_caption.en: San Francisco Bay Area, January 2026
+hero_caption.ko: 샌프란시스코 베이 지역, 2026년 1월
 author_match: An H|안효원
 
 ## Intro
