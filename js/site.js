@@ -43,6 +43,31 @@ document.querySelectorAll('img[data-ph]').forEach(img => {
   });
 });
 
+// ---- Gallery lightbox ----
+const lb = document.getElementById('lightbox');
+const shots = [...document.querySelectorAll('.album a')];
+let cur = -1;
+function showShot(i) {
+  if (!lb || !shots.length) return;
+  cur = (i + shots.length) % shots.length;
+  const a = shots[cur];
+  document.getElementById('lb-img').src = a.href;
+  document.getElementById('lb-cap').textContent = root.dataset.lang === 'ko' ? a.dataset.ko : a.dataset.en;
+  lb.hidden = false; document.body.style.overflow = 'hidden';
+}
+function hideShot() { if (lb) { lb.hidden = true; document.body.style.overflow = ''; } }
+shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); showShot(i); }));
+document.getElementById('lb-close')?.addEventListener('click', hideShot);
+document.getElementById('lb-prev')?.addEventListener('click', e => { e.stopPropagation(); showShot(cur - 1); });
+document.getElementById('lb-next')?.addEventListener('click', e => { e.stopPropagation(); showShot(cur + 1); });
+lb?.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE' || e.target.tagName === 'IMG') hideShot(); });
+addEventListener('keydown', e => {
+  if (!lb || lb.hidden) return;
+  if (e.key === 'Escape') hideShot();
+  else if (e.key === 'ArrowLeft') showShot(cur - 1);
+  else if (e.key === 'ArrowRight') showShot(cur + 1);
+});
+
 // ---- CV page: print / save as PDF ----
 document.getElementById('print-cv')?.addEventListener('click', () => {
   try { window.print(); } catch { showToast('Use your browser menu: Print → Save as PDF'); }

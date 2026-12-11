@@ -67,9 +67,33 @@ def md_to_html(text: str) -> str:
 # ----------------------------------------------------------------------------
 # profile.md
 # ----------------------------------------------------------------------------
+def parse_photo_line(rest: str) -> dict:
+    """'file.jpg | 2024.09 | en: caption | ko: caption | focus: 0.5,0.4' -> dict"""
+    parts = [p.strip() for p in rest.split("|")]
+    item = {"file": parts[0], "date": "", "en": "", "ko": "", "focus": (0.5, 0.45)}
+    for p in parts[1:]:
+        k, sep, v = p.partition(":")
+        k = k.strip().lower()
+        if sep and k in ("en", "ko"):
+            item[k] = v.strip()
+        elif sep and k == "focus":
+            x, _, y = v.partition(",")
+            item["focus"] = (float(x), float(y))
+        elif p:
+            item["date"] = p
+    return item
+
+
+def album_layout(n: int) -> list:
+    """Which gallery slots are wide (span two columns): the first, and the last when
+    that leaves an even number of normal slots so the two-column grid has no gap."""
+    return [i == 0 or (i == n - 1 and n >= 4 and n % 2 == 0) for i in range(n)]
+
+
 def parse_profile(text: str) -> dict:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    prof = {"kv": {}, "intro": {}, "now": {"kv": {}, "en": "", "ko": ""}, "research": [], "timeline": []}
+    prof = {"kv": {}, "intro": {}, "now": {"kv": {}, "en": "", "ko": ""}, "research": [], "timeline": [],
+            "photos": {"hero": None, "footer": None, "album": []}}
     section, sub, kv = None, None, prof["kv"]
     for raw in text.splitlines():
         line = raw.rstrip()
@@ -87,6 +111,12 @@ def parse_profile(text: str) -> dict:
             continue
         if section == "research" and prof["research"] and re.match(r"^\s*-\s*(en|ko):", line):
             m = re.match(r"^\s*-\s*(en|ko):\s*(.*)", line); prof["research"][-1][m.group(1)] = m.group(2).strip(); continue
+        if section == "photos":
+            m = re.match(r"^(hero|footer):\s*(.*)$", line.strip())
+            if m:
+                prof["photos"][m.group(1)] = parse_photo_line(m.group(2)); continue
+            if line.lstrip().startswith("- "):
+                prof["photos"]["album"].append(parse_photo_line(line.lstrip()[2:])); continue
         if section == "timeline" and line.lstrip().startswith("- "):
             parts = [p.strip() for p in line.lstrip()[2:].split("|")]
             item = {"period": parts[0], "en": "", "ko": ""}
@@ -228,6 +258,11 @@ ICONS = {
 }
 
 
+def cap(ph: dict, lang: str) -> str:
+    """Gallery caption: 'caption · 2024.09' (either part may be missing)."""
+    return " · ".join(x for x in (ph.get(lang), ph.get("date")) if x)
+
+
 def social_html(kv: dict) -> str:
     links = []
     if kv.get("orcid"):    links.append(("ORCID", f"https://orcid.org/{kv['orcid']}", ICONS["orcid"]))
@@ -273,6 +308,12 @@ def build():
         f'<span class="when">{t["period"]}</span><span>{bi(md_inline(t["en"]), md_inline(t["ko"]))}</span>'
         for t in prof["timeline"])
     ctx["publications"] = pubs_site_html(pubs, match)
+    album = prof["photos"]["album"]
+    ctx["album"] = "\n".join(
+        f'<a{" class=\"wide\"" if wide else ""} href="assets/photos/album/full/{i:02d}.jpg"'
+        f' data-en="{html.escape(cap(ph, "en"))}" data-ko="{html.escape(cap(ph, "ko"))}">'
+        f'<img src="assets/photos/album/{i:02d}.jpg" alt="{html.escape(ph["en"])}" loading="lazy" data-ph="album/{i:02d}.jpg"></a>'
+        for i, (ph, wide) in enumerate(zip(album, album_layout(len(album))), 1))
 
     (ROOT / "index.html").write_text(fill((TEMPLATES / "index.html").read_text(encoding="utf-8"), ctx), encoding="utf-8")
 

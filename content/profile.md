@@ -23,8 +23,8 @@ orcid: 0009-0004-2903-0083
 scholar: https://scholar.google.com/citations?user=y3A7RRcAAAAJ
 github:
 linkedin:
-hero_caption.en: [Photo caption, e.g. Groundwater monitoring well survey, 2025]
-hero_caption.ko: [사진 설명, 예: 2025년 지하수 관측정 조사]
+hero_caption.en: January 2026
+hero_caption.ko: 2026년 1월
 author_match: An H|안효원
 
 ## Intro
@@ -73,3 +73,23 @@ Developing an AI-enhanced interactive mapping platform that integrates groundwat
 - 2019.09 – 2021.08 | en: M.S. in Mineral and Groundwater Resources, University of Science and Technology (UST) | ko: 석사, 광물및지하수자원학, 과학기술연합대학원대학교(UST)
 - 2018.09 – 2019.08 | en: Intern, Korea Basic Science Institute (KBSI) | ko: 인턴, 한국기초과학지원연구원(KBSI)
 - 2012.03 – 2018.08 | en: B.S. in New and Renewable Energy, Jungwon University | ko: 학사, 신재생에너지학과, 중원대학교
+
+## Photos
+
+<!--
+  사진 배치. 원본은 site/camera/ 에 두고 `python make_photos.py` → `python build.py` 순서로 실행.
+  형식:  - 파일명 | 연월 | en: 설명 | ko: 설명 | focus: x,y
+    · 연월·설명은 클릭했을 때 큰 사진 아래에 표시됩니다 (비워도 됨).
+    · focus 는 잘라낼 때 반드시 남길 지점(얼굴 등)의 위치. 가로 0~1, 세로 0~1. 기본 0.5,0.45
+    · 갤러리는 적은 순서대로 표시되고, 첫 번째와 마지막 사진은 가로로 넓게 들어갑니다.
+  hero: / footer: 는 페이지 상단·하단의 큰 가로 사진.
+-->
+
+hero: KakaoTalk_20261208_172654782.jpg | focus: 0.5,0.47
+footer: KakaoTalk_20261208_173043450_01.jpg | focus: 0.5,0.45
+
+- KakaoTalk_20261208_172654782_02.jpg | 2024.09 | en: Poster: a data-driven model complementing water-balance modelling | ko: 포스터 발표: 물수지 모델을 보완하는 자료기반 모델 | focus: 0.5,0.5
+- KakaoTalk_20261208_172654782_01.jpg | 2024.09 | en: Site visit | ko: 현장 답사 | focus: 0.5,0.35
+- KakaoTalk_20261208_172654782_03.jpg | 2024.08 | en: Poster: LSTM prediction of groundwater levels in the National Groundwater Monitoring Network | ko: 포스터 발표: LSTM 기반 국가지하수관측망 수위 예측 | focus: 0.5,0.42
+- KakaoTalk_20261208_172654782_04.jpg | 2023.12 | en: AGU Fall Meeting 2023, San Francisco: seasonal LAI change in the Sapgyocheon basin from Sentinel-2 | ko: AGU 추계학술대회 2023 (샌프란시스코): Sentinel-2 기반 삽교천 유역 LAI 계절 변화 | focus: 0.5,0.5
+- KakaoTalk_20261208_173043450_02.jpg | | en: Stream water sampling | ko: 하천수 시료 채취 | focus: 0.5,0.45

@@ -31,7 +31,7 @@
 
 <div class="hero">
   <img src="assets/photos/hero.jpg" alt="" data-ph="Hero field photo — assets/photos/hero.jpg (wide landscape, 2000px+)">
-  <span class="caption"><span lang="en">[Photo caption, e.g. Groundwater monitoring well survey, 2025]</span><span lang="ko">[사진 설명, 예: 2025년 지하수 관측정 조사]</span></span>
+  <span class="caption"><span lang="en">January 2026</span><span lang="ko">2026년 1월</span></span>
 </div>
 
 <div class="layout">
@@ -53,12 +53,11 @@
     </a>
 
     <div class="album" aria-label="Field photos">
-      <a class="wide" href="assets/photos/album/01.jpg"><img src="assets/photos/album/01.jpg" alt="" data-ph="album/01.jpg"></a>
-      <a href="assets/photos/album/02.jpg"><img src="assets/photos/album/02.jpg" alt="" data-ph="album/02.jpg"></a>
-      <a href="assets/photos/album/03.jpg"><img src="assets/photos/album/03.jpg" alt="" data-ph="album/03.jpg"></a>
-      <a href="assets/photos/album/04.jpg"><img src="assets/photos/album/04.jpg" alt="" data-ph="album/04.jpg"></a>
-      <a href="assets/photos/album/05.jpg"><img src="assets/photos/album/05.jpg" alt="" data-ph="album/05.jpg"></a>
-      <a class="wide" href="assets/photos/album/06.jpg"><img src="assets/photos/album/06.jpg" alt="" data-ph="album/06.jpg"></a>
+<a class="wide" href="assets/photos/album/full/01.jpg" data-en="Poster: a data-driven model complementing water-balance modelling · 2024.09" data-ko="포스터 발표: 물수지 모델을 보완하는 자료기반 모델 · 2024.09"><img src="assets/photos/album/01.jpg" alt="Poster: a data-driven model complementing water-balance modelling" loading="lazy" data-ph="album/01.jpg"></a>
+<a href="assets/photos/album/full/02.jpg" data-en="Site visit · 2024.09" data-ko="현장 답사 · 2024.09"><img src="assets/photos/album/02.jpg" alt="Site visit" loading="lazy" data-ph="album/02.jpg"></a>
+<a href="assets/photos/album/full/03.jpg" data-en="Poster: LSTM prediction of groundwater levels in the National Groundwater Monitoring Network · 2024.08" data-ko="포스터 발표: LSTM 기반 국가지하수관측망 수위 예측 · 2024.08"><img src="assets/photos/album/03.jpg" alt="Poster: LSTM prediction of groundwater levels in the National Groundwater Monitoring Network" loading="lazy" data-ph="album/03.jpg"></a>
+<a href="assets/photos/album/full/04.jpg" data-en="AGU Fall Meeting 2023, San Francisco: seasonal LAI change in the Sapgyocheon basin from Sentinel-2 · 2023.12" data-ko="AGU 추계학술대회 2023 (샌프란시스코): Sentinel-2 기반 삽교천 유역 LAI 계절 변화 · 2023.12"><img src="assets/photos/album/04.jpg" alt="AGU Fall Meeting 2023, San Francisco: seasonal LAI change in the Sapgyocheon basin from Sentinel-2" loading="lazy" data-ph="album/04.jpg"></a>
+<a href="assets/photos/album/full/05.jpg" data-en="Stream water sampling" data-ko="하천수 시료 채취"><img src="assets/photos/album/05.jpg" alt="Stream water sampling" loading="lazy" data-ph="album/05.jpg"></a>
     </div>
   </aside>
 
@@ -122,6 +121,12 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">&#8250;</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/site.js"></script>
 </body>

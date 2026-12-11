@@ -25,9 +25,9 @@ site/
 ├─ js/site.js                한/영 전환, 이메일 복사, PDF 저장 버튼
 ├─ assets/
 │  ├─ photos/profile.webp    프로필 사진
-│  ├─ photos/hero.jpg        상단 풀블리드 사진 (가로 2000px 이상)      ← 아직 없음
-│  ├─ photos/footer.jpg      하단 풍경 사진 (가로형)                   ← 아직 없음
-│  └─ photos/album/01~06.jpg 사이드바 갤러리 (01, 06 은 가로형)       ← 아직 없음
+│  ├─ photos/hero.jpg        상단 풀블리드 사진 (make_photos.py 가 생성)
+│  ├─ photos/footer.jpg      하단 사진 (make_photos.py 가 생성)
+│  └─ photos/album/          사이드바 갤러리 썸네일 + full/ 원본 축소본 (make_photos.py 가 생성)
 ├─ index.html                (생성됨) 메인 페이지
 ├─ cv.html                   (생성됨) CV 페이지. "PDF로 저장" 버튼 → 브라우저 인쇄 → PDF
 ├─ qr.html                   (생성됨) QR 코드 + 휴대폰 홈 화면 추가 안내 페이지
@@ -35,6 +35,15 @@ site/
 ```
 
 사진 파일이 없으면 자리표시자가 보이고, 파일을 넣으면 자동으로 표시됩니다.
+
+### 사진 넣기 / 바꾸기
+
+1. 원본 사진을 `site/camera/` 에 넣습니다 (git 에는 올라가지 않음).
+2. `content/profile.md` 의 `## Photos` 섹션에 어느 사진을 어디에 쓸지 적습니다.
+   `hero:` / `footer:` 는 상단·하단 큰 사진, `- 파일 | 연월 | en: 설명 | ko: 설명 | focus: x,y` 는 갤러리 (적은 순서대로, 첫 장은 가로로 넓게).
+   `focus` 는 자를 때 꼭 남길 지점(얼굴 등)의 위치 (가로 0~1, 세로 0~1).
+3. `python make_photos.py` → `python build.py`. 사진은 크기가 줄고 EXIF(위치 정보 포함)가 제거되어 `assets/photos/` 에 저장됩니다.
+4. 갤러리 사진을 클릭하면 큰 사진과 설명·연월이 뜹니다.
 
 ## 2. 내용 수정 → 반영
 
